@@ -1,0 +1,14 @@
+Función crear_mazo()
+    Definir PALOS = ["♠", "♥", "♦", "♣"]
+    Definir VALORES = ["2", "3", "4", ..., "A"]
+    Crear lista vacía llamada mazo
+    
+    Para cada palo en PALOS Hacer:
+        Para cada valor en VALORES Hacer:
+            Crear un diccionario carta con {valor, palo}
+            Agregar carta a la lista mazo
+        Fin Para
+    Fin Para
+    
+    Retornar mazo
+Fin Función
