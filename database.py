@@ -54,7 +54,7 @@ def registrar_nuevo_usuario(username, password):
             'estado': 'activo'    # Estado inicial por defecto
         })
 
-def guardar_resultado_poker(fecha, username, puntos, mano, resultado):
+def guardar_resultado_poker(fecha, username, puntos_ganados, mano_final, resultado):
     """Registra el resultado de una partida de poker en el archivo correspondiente."""
     with open(ARCHIVO_RESULTADOS, mode='a', newline='', encoding='utf-8') as f:
         campos = ['fecha', 'username', 'puntos_ganados', 'mano_final', 'resultado']
@@ -62,8 +62,8 @@ def guardar_resultado_poker(fecha, username, puntos, mano, resultado):
         escritor.writerow({
             'fecha': fecha,
             'username': username,
-            'puntos_ganados': puntos,
-            'mano_final': mano,
+            'puntos_ganados': puntos_ganados,
+            'mano_final': mano_final,
             'resultado': resultado
         })
 
