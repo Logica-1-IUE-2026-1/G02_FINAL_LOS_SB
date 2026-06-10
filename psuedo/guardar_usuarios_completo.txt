@@ -1,0 +1,10 @@
+Funcion guardar_usuarios_completo(lista_usuarios)
+    // Se usa Modo_Escritura ("w") para limpiar el archivo viejo y escribir todo desde cero
+    AbrirArchivo "usuarios.csv" en Modo_Escritura ("w") como f
+        campos <- ["username", "password", "perfil", "estado"]
+        escritor <- InicializarEscritorDiccionario(f, campos)
+        
+        EscribirCabecera(escritor) // Coloca 'username,password...' arriba
+        EscribirMultiplesFilas(escritor, lista_usuarios)
+    CerrarArchivo f
+FinFuncion

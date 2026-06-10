@@ -16,3 +16,16 @@
 2026-06-09 20:32:02 - [INFO] - Inicio de sesión exitoso: lcardo45
 2026-06-09 20:32:25 - [INFO] - --- Sistema de Poker Inicializado Correctamente ---
 2026-06-09 20:32:33 - [INFO] - Inicio de sesión exitoso: lcardo45
+2026-06-10 10:06:01 - [INFO] - --- Sistema de Poker Inicializado Correctamente ---
+2026-06-10 10:06:09 - [INFO] - Inicio de sesión exitoso: lcardo45
+2026-06-10 10:06:35 - [INFO] - --- Sistema de Poker Inicializado Correctamente ---
+2026-06-10 10:07:27 - [INFO] - Nuevo usuario registrado: pedrito (Rol: lector)
+2026-06-10 10:07:39 - [INFO] - Inicio de sesión exitoso: lcardo45
+2026-06-10 10:18:15 - [INFO] - Admin cambió el rol de pedrito a jugador
+2026-06-10 10:18:33 - [INFO] - Admin cambió el rol de pedrito a jugador
+2026-06-10 10:18:51 - [INFO] - Admin bloqueó al usuario: pedrito
+2026-06-10 10:19:05 - [INFO] - --- Sistema de Poker Inicializado Correctamente ---
+2026-06-10 10:19:12 - [INFO] - Inicio de sesión exitoso: pedrito
+2026-06-10 10:19:37 - [INFO] - Admin cambió el rol de pedrito a admin
+2026-06-10 10:20:16 - [INFO] - --- Sistema de Poker Inicializado Correctamente ---
+2026-06-10 10:20:29 - [ERROR] - Intento de login denegado: Cuenta 'pedrito' está bloqueada.

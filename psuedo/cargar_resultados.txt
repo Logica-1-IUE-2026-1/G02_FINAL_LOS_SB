@@ -1,0 +1,16 @@
+Funcion cargar_resultados()
+    resultados <- ListaVacia()
+    
+    Si NO ExisteElArchivo("resultados_poker.csv") Entonces
+        Retornar resultados
+    FinSi
+
+    AbrirArchivo "resultados_poker.csv" en Modo_Lectura ("r") como f
+        lector <- InicializarLectorDiccionario(f)
+        Para Cada fila En lector Hacer
+            AgregarALista(resultados, fila)
+        FinPara
+    CerrarArchivo f
+
+    Retornar resultados
+FinFuncion

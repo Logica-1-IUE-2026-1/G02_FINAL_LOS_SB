@@ -1,6 +1,0 @@
-Función carta_a_texto(carta)
-    Tomar el elemento bajo la clave 'valor' de la carta
-    Tomar el elemento bajo la clave 'palo' de la carta
-    Unir ambos elementos en una sola cadena de texto (ej: "A" + "♠")
-    Retornar la cadena de texto resultante
-Fin Función

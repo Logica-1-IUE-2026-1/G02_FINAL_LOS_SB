@@ -1,0 +1,18 @@
+Funcion cargar_usuarios()
+    usuarios <- ListaVacia()
+    
+    // Control preventivo si el archivo no se ha creado
+    Si NO ExisteElArchivo("usuarios.csv") Entonces
+        Retornar usuarios // Devuelve la lista vacía
+    FinSi
+
+    // Proceso de lectura secuencial
+    AbrirArchivo "usuarios.csv" en Modo_Lectura ("r") como f
+        lector <- InicializarLectorDiccionario(f)
+        Para Cada fila En lector Hacer
+            AgregarALista(usuarios, fila)
+        FinPara
+    CerrarArchivo f
+
+    Retornar usuarios
+FinFuncion

@@ -1,0 +1,17 @@
+Funcion guardar_resultado_poker(fecha, username, puntos_ganados, mano_final, resultado)
+    // Se abre en Modo_Anexar ("a") para acumular el historial de todas las partidas jugadas
+    AbrirArchivo "resultados_poker.csv" en Modo_Anexar ("a") como f
+        campos <- ["fecha", "username", "puntos_ganados", "mano_final", "resultado"]
+        escritor <- InicializarEscritorDiccionario(f, campos)
+        
+        // Estructurar fila del resultado
+        registro_partida <- DiccionarioVacio()
+        registro_partida["fecha"]          <- fecha
+        registro_partida["username"]       <- username
+        registro_partida["puntos_ganados"] <- puntos_ganados
+        registro_partida["mano_final"]     <- mano_final
+        registro_partida["resultado"]      <- resultado
+        
+        EscribirFilaDiccionario(escritor, registro_partida)
+    CerrarArchivo f
+FinFuncion

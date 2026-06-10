@@ -1,0 +1,4 @@
+Función barajar_mazo(mazo)
+    Mezclar aleatoriamente los elementos de la lista mazo (usando random.shuffle)
+    Retornar mazo
+Fin Función

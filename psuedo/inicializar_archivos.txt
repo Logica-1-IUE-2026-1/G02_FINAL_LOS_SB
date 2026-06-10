@@ -1,0 +1,17 @@
+Funcion inicializar_archivos()
+    // Verificar e inicializar base de datos de usuarios
+    Si NO ExisteElArchivo("usuarios.csv") Entonces
+        AbrirArchivo "usuarios.csv" en Modo_Escritura ("w") como f
+            campos <- ["username", "password", "perfil", "estado"]
+            EscribirFilaEnArchivo(f, campos) // Cabecera del CSV
+        CerrarArchivo f
+    FinSi
+
+    // Verificar e inicializar base de datos de resultados de Poker
+    Si NO ExisteElArchivo("resultados_poker.csv") Entonces
+        AbrirArchivo "resultados_poker.csv" en Modo_Escritura ("w") como f
+            campos <- ["fecha", "username", "puntos_ganados", "mano_final", "resultado"]
+            EscribirFilaEnArchivo(f, campos) // Cabecera del CSV
+        CerrarArchivo f
+    FinSi
+FinFuncion

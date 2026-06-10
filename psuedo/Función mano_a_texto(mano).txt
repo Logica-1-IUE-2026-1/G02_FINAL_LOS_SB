@@ -1,0 +1,11 @@
+Función mano_a_texto(mano)
+    Crear lista vacía llamada textos
+    
+    Para cada carta en mano Hacer:
+        Convertir la carta a texto usando la función carta_a_texto(carta)
+        Agregar ese texto a la lista textos
+    Fin Para
+    
+    Unir todos los elementos de textos usando un espacio doble ("  ") como separador
+    Retornar el texto final corregido
+Fin Función

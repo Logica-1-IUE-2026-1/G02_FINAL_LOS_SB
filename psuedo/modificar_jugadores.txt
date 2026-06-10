@@ -1,0 +1,80 @@
+Funcion modificar_jugadores()
+    Escribir "--- GESTIÓN DE JUGADORES / PERFILES ---"
+    Escribir "Ingrese el username del usuario a modificar: "
+    Leer target_username (Sin espacios al inicio o final)
+    
+    usuarios <- database.cargar_usuarios()
+    usuario_target <- Nulo // Variable bandera para guardar el usuario si se encuentra
+    
+    // Buscar al usuario objetivo en la lista completa
+    Para Cada u En usuarios Hacer
+        Si ConvertirAMinusculas(u['username']) Igual a ConvertirAMinusculas(target_username) Entonces
+            usuario_target <- u
+            Romper Ciclo Para
+        FinSi
+    FinPara
+    
+    // Validar si el usuario nunca se encontró
+    Si usuario_target Es Nulo Entonces
+        Escribir "El usuario especificado no existe."
+        Salir de la Funcion
+    FinSi
+    
+    // Bucle interactivo del submenú
+    Mientras Verdadero Hacer
+        Escribir "Usuario Seleccionado: ", usuario_target['username']
+        Escribir "Perfil: ", usuario_target['perfil'], " | Estado: ", usuario_target['estado']
+        Escribir "1. Bloquear Perfil"
+        Escribir "2. Desbloquear Perfil"
+        Escribir "3. Cambiar Contraseña"
+        Escribir "4. Cambiar Perfil / Rol"
+        Escribir "5. Volver al Menú Anterior"
+        Escribir "Seleccione una opción: "
+        Leer opc (Sin espacios)
+        
+        // Evaluar la opción ingresada
+        Si opc Igual a "1" Entonces
+            usuario_target['estado'] <- "bloqueado"
+            Escribir "Estado cambiado a: BLOQUEADO."
+            RegistrarEnLog("Admin bloqueó al usuario: " + usuario_target['username'])
+            
+        Sino Si opc Igual a "2" Entonces
+            usuario_target['estado'] <- "activo"
+            Escribir "Estado cambiado a: ACTIVO."
+            RegistrarEnLog("Admin desbloqueó al usuario: " + usuario_target['username'])
+            
+        Sino Si opc Igual a "3" Entonces
+            Escribir "Ingrese la nueva contraseña: "
+            Leer nueva_pass (Sin espacios)
+            Si nueva_pass NO esta vacia Entonces
+                usuario_target['password'] <- nueva_pass
+                Escribir "Contraseña actualizada con éxito."
+                RegistrarEnLog("Admin cambió la contraseña de: " + usuario_target['username'])
+            Sino
+                Escribir "Operación cancelada. Contraseña vacía."
+            FinSi
+            
+        Sino Si opc Igual a "4" Entonces
+            Escribir "Seleccione el nuevo perfil: 1. lector, 2. jugador, 3. admin"
+            Leer p_opc
+            Si p_opc Igual a "1" Entonces
+                usuario_target['perfil'] <- "lector"
+            Sino Si p_opc Igual a "2" Entonces
+                usuario_target['perfil'] <- "jugador"
+            Sino Si p_opc Igual a "3" Entonces
+                usuario_target['perfil'] <- "admin"
+            FinSi
+            Escribir "Perfil actualizado a: ", usuario_target['perfil']
+            RegistrarEnLog("Admin cambió rol de " + usuario_target['username'] + " a " + usuario_target['perfil'])
+            
+        Sino Si opc Igual a "5" Entonces
+            // GUARDADO PERSISTENTE: Se bajan los cambios en memoria RAM hacia el archivo CSV
+            database.guardar_usuarios_completo(usuarios)
+            Escribir "Cambios guardados en la base de datos."
+            Romper Ciclo Mientras // Rompe el bucle para regresar al menú anterior
+            
+        Sino
+            Escribir "Opción inválida."
+        FinSi
+    FinMientras
+FinFuncion

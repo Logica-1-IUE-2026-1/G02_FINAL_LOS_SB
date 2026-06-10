@@ -1,0 +1,16 @@
+Funcion registrar_nuevo_usuario(username, password)
+    // Se usa Modo_Anexar ("a") para no borrar a los usuarios que ya existen
+    AbrirArchivo "usuarios.csv" en Modo_Anexar ("a") como f
+        campos <- ["username", "password", "perfil", "estado"]
+        escritor <- InicializarEscritorDiccionario(f, campos)
+        
+        // Crear la estructura del registro con valores iniciales
+        nuevo_registro <- DiccionarioVacio()
+        nuevo_registro["username"] <- username
+        nuevo_registro["password"] <- password
+        nuevo_registro["perfil"]   <- "lector"
+        nuevo_registro["estado"]   <- "activo"
+        
+        EscribirFilaDiccionario(escritor, nuevo_registro)
+    CerrarArchivo f
+FinFuncion

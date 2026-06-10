@@ -1,0 +1,22 @@
+Funcion ver_todos_los_resultados()
+    // Leer los datos llamando al módulo externo
+    resultados <- database.cargar_resultados()
+    
+    // Validar si la estructura está vacía
+    Si resultados esta vacio Entonces
+        Escribir "No hay registros de partidas de Poker aún."
+        Salir de la Funcion
+    FinSi
+    
+    // Mostrar cabecera estética de la tabla
+    Escribir "=================== HISTORIAL DE PARTIDAS DE POKER ==================="
+    Escribir "Fecha | Usuario | Puntos | Mano Final | Resultado"
+    Escribir "-----------------------------------------------------------------------"
+    
+    // Ciclo tradicional para recorrer cada registro (Fila)
+    Para Cada r En resultados Hacer
+        Escribir r['fecha'], " | ", r['username'], " | ", r['puntos_ganados'], " | ", r['mano_final'], " | ", r['resultado']
+    FinPara
+    
+    Escribir "======================================================================="
+FinFuncion
